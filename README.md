@@ -31,7 +31,7 @@ flowchart LR
     B -->|Load & Transform| M[(MotherDuck<br/>weather_warehouse)]
     B -->|Execution Logs & Telemetry| P[Prefect Cloud]
     M -->|Star Schema Queries| S[Streamlit Community Cloud<br/>Weather Analytics Hub]
-```
+``` 
 
 ### Key Architectural Highlights
 * **Decoupled Build vs. Execution (CI/CD):** One GitHub Actions workflow lints code (`flake8`), builds the Docker image, and pushes it to Docker Hub on every push/PR to `main` or version tag. A second workflow pulls that pre-built image on a daily cron schedule without checking out source code or reinstalling dependencies.
